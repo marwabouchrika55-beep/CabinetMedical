@@ -1,0 +1,11 @@
+
+<h1>Supprimer une spécialité</h1>
+
+<p>Voulez-vous vraiment supprimer la spécialité "{{ object.name }}" ?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Oui, supprimer</button>
+</form>
+
+<a href="{% url 'listSpecialties' %}">Annuler</a>

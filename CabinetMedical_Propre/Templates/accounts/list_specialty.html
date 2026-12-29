@@ -1,0 +1,21 @@
+<h1>Liste des spécialités</h1>
+
+<a href="{% url 'createSpecialty' %}">
+    Ajouter une spécialité
+</a>
+
+<ul>
+    {% for s in specialties %}
+        <li>
+            {{ s.name }}
+
+            <a href="{% url 'detailsSpecialty' s.id %}">Détails</a>
+
+            <a href="{% url 'updateSpecialty' s.pk %}">Modifier</a>
+
+            <a href="{% url 'deleteSpecialty' s.pk %}">Supprimer</a>
+        </li>
+    {% empty %}
+        <li>Liste vide</li>
+    {% endfor %}
+</ul>
